@@ -93,7 +93,7 @@ You have two options:
 Once all repositories have been cloned:
 
 ```bash
-sudo ./build.sh --no-cache
+sudo ./build.sh 
 ```
 
 This script builds all required Docker images.

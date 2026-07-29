@@ -25,6 +25,8 @@ archive:
 
   nodes:
 
+    # add more nodes here as needed, following the same structure
+
     - id: 0
       type: timelord
       host: archiveNode0

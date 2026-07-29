@@ -4,3 +4,4 @@
 /ArchiveChainUtils
 /data/*
 /configs/*
+/docker-compose.generated.yml

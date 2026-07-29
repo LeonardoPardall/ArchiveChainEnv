@@ -20,7 +20,6 @@ services:
     networks:
       - archive-network
 
-
   archiveNode1:
 
     image: archivechain
@@ -40,7 +39,6 @@ services:
 
     networks:
       - archive-network
-
 
   archiveNode2:
 
@@ -62,7 +60,6 @@ services:
     networks:
       - archive-network
 
-
   fccn:
 
     image: archivechain-fccn
@@ -83,24 +80,6 @@ services:
 
     networks:
       - archive-network
-
-
-  frontend:
-
-    image: archivechain-frontend
-
-    container_name: frontend
-
-    ports:
-      - "4200:4200"
-      
-    networks:
-      - archive-network
-    
-    environment:
-      STORAGE: "http://fccn:8085"
-      EXPLORER: "http://archiveNode0:8080"
-
 
 networks:
 

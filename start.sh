@@ -5,6 +5,10 @@ set -e
 
 CONFIG="archiveConfig.yaml"
 
+NODE_COUNT=$(yq '.archive.nodes | length' "$CONFIG")
+
+FRONTEND_ENABLED=$(yq '.frontend.enabled' "$CONFIG")
+
 echo "[1/6] Cleaning previous network"
 
 docker compose \
@@ -35,36 +39,32 @@ docker compose \
 ./scripts/healthcheck.sh fccn
 
 
-
 echo "[5/6] Starting Timelord"
-
 
 docker compose \
     -f docker-compose.generated.yml \
     up -d archiveNode0
 
-
-
 ./scripts/healthcheck.sh genesis
 
-sleep 15
-
-
+sleep 5
 
 echo "[6/6] Starting remaining nodes"
 
+if [ "$FRONTEND_ENABLED" = "true" ]; then
+    docker compose \
+        -f docker-compose.generated.yml \
+        up -d frontend
+fi
 
-docker compose \
-    -f docker-compose.generated.yml \
-    up -d frontend archiveNode1  
+for ((i=1; i<NODE_COUNT; i++))
+do
+    docker compose \
+        -f docker-compose.generated.yml \
+        up -d archiveNode$i
 
-sleep 15
-
-docker compose \
-    -f docker-compose.generated.yml \
-    up -d archiveNode2  
-
-
+    sleep 15
+done
 
 echo
 echo "ArchiveChain network running"
