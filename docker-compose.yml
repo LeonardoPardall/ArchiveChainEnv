@@ -1,0 +1,21 @@
+services:
+
+  archivechain:
+    build:
+      context: .
+      dockerfile: docker/archivechain/Dockerfile
+    image: archivechain
+
+
+  fccn:
+    build:
+      context: .
+      dockerfile: docker/fccn/Dockerfile
+    image: archivechain-fccn
+
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend/Dockerfile
+    image: archivechain-frontend

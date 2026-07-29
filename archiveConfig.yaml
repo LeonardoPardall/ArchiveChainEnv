@@ -1,0 +1,53 @@
+system:
+  name: archivechain
+
+
+fccn:
+  host: fccn
+  port: 8085
+  mnemonic: "phone poem two excuse lift surge power member ghost faith media ethics"
+
+  archiveBaseUrl: "https://arquivo.pt/noFrame/replay/"
+
+
+frontend:
+  enabled: true
+  host: frontend
+  port: 80
+
+
+archive:
+
+  dedicatedStorage: 10000000
+
+  initialVDFIterations: 500000
+
+
+  nodes:
+
+    - id: 0
+      type: timelord
+      host: archiveNode0
+      port: 8080
+
+      seeds:
+        - archiveNode0:8080
+
+
+    - id: 1
+      type: farmer
+      host: archiveNode1
+      port: 8081
+
+      seeds:
+        - archiveNode0:8080
+
+
+    - id: 2
+      type: farmer
+      host: archiveNode2
+      port: 8082
+
+      seeds:
+        - archiveNode0:8080
+        - archiveNode1:8081

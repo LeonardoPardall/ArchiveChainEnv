@@ -1,0 +1,14 @@
+.git
+.idea
+
+**/target
+**/node_modules
+**/dist
+
+ArchiveChainFCCN/fccn/files/storage_service.db
+
+data/* 
+**/nodes
+**/logs
+**/node_modules
+**/dist
