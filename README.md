@@ -69,7 +69,7 @@ wget -O data/archive.db "https://www.dropbox.com/scl/fi/176bg3zesbqsgt44e189j/ar
 
 ---
 
-# Important Note
+# Important Notes
 
 Depending on your Docker network configuration, you may need to modify the hostname validation inside:
 
@@ -85,6 +85,16 @@ You have two options:
 
 * Relax or modify the regular expression to something like : "^(https?://)([a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?|(?:\\d{1,3}\\.){3}\\d{1,3})(?::\\d{1,5})?(?:/[^\\s]*)?$"
 * Configure your container hostnames so they satisfy the expected format.
+
+To be able to see the web files that are stored you need to change the ip in:
+```
+ArchiveChainFrontEnd/src/app/components/file-viewer.component.ts
+```
+
+(Line **248** at the time of writing.)
+
+Change it to localhost:8085 if 8085 is your fccn port so that your browser can reach it.
+
 
 ---
 
